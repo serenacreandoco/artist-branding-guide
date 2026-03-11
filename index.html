@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artist Personal Branding Guide · Serena Pro Method</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --terra:   #C8603A;
+  --peach:   #E8956A;
+  --cream:   #FAF6F0;
+  --sand:    #EDE0CE;
+  --sand2:   #D9C5AC;
+  --clay:    #9B6A4A;
+  --warm:    #7A5C48;
+  --dark:    #2C1A0E;
+  --offwhite:#F5EEE6;
+  --border:  #E8DDD0;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Jost', sans-serif;
+  background: #fff;
+  color: var(--dark);
+  overflow-x: hidden;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 0 48px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--terra);
+  letter-spacing: 0.04em;
+}
+.nav-links { display: flex; gap: 28px; list-style: none; }
+.nav-links a {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--warm);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--terra); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 92vh;
+  padding: 120px 80px 80px;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 380px; height: 380px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: 40px; right: 120px;
+  width: 140px; height: 140px;
+  border-radius: 50%;
+  border: 1px solid var(--sand2);
+  pointer-events: none;
+}
+.hero-inner { max-width: 680px; position: relative; z-index: 1; }
+.hero-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--terra);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 24px; height: 1.5px;
+  background: var(--terra);
+}
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--dark);
+  margin-bottom: 24px;
+}
+.hero-title em { font-style: italic; color: var(--terra); }
+.hero-desc {
+  font-size: 1.05rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--warm);
+  margin-bottom: 48px;
+  max-width: 520px;
+}
+.hero-toc {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  max-width: 500px;
+}
+.hero-toc-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.83rem;
+  font-weight: 400;
+  color: var(--warm);
+}
+.toc-num {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid var(--terra);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--terra);
+  flex-shrink: 0;
+}
+
+/* ── SECTION WRAPPER ── */
+section { border-bottom: 1px solid var(--border); }
+.section-inner {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 88px 48px;
+}
+
+/* ── SECTION LABELS ── */
+.chapter-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.chapter-num {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  background: var(--terra);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: white;
+}
+.chapter-tag {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--terra);
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.9rem, 3vw, 2.7rem);
+  font-weight: 400;
+  line-height: 1.18;
+  color: var(--dark);
+  margin-bottom: 14px;
+}
+.section-title em { font-style: italic; color: var(--terra); }
+.section-intro {
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--warm);
+  max-width: 600px;
+  margin-bottom: 52px;
+}
+
+/* ── DIVIDER ── */
+.divider {
+  width: 48px; height: 1.5px;
+  background: var(--terra);
+  margin-bottom: 14px;
+}
+
+/* ── TWO COL ── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+/* ── CARDS ── */
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px 26px;
+}
+.card-top {
+  border-top: 2.5px solid var(--terra);
+  border-radius: 16px;
+}
+.card + .card { margin-top: 12px; }
+
+.card-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--terra);
+  margin-bottom: 8px;
+}
+.card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 6px;
+}
+.card-body {
+  font-size: 0.87rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--warm);
+}
+
+/* ── MYTH LIST ── */
+.myth-list { display: flex; flex-direction: column; gap: 10px; }
+.myth-row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 20px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+.myth-icon {
+  width: 24px; height: 24px;
+  border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.78rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.myth-icon.no  { background: #FEF2F0; color: #C0392B; }
+.myth-icon.yes { background: #F0F7F0; color: #2E7D32; }
+.myth-text { font-size: 0.87rem; line-height: 1.65; color: var(--dark); font-weight: 300; }
+.myth-text strong { font-weight: 600; display: block; margin-bottom: 2px; font-size: 0.9rem; color: var(--dark); }
+
+/* ── DEFINITION CARD (light version) ── */
+.def-card {
+  background: var(--cream);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 36px 32px;
+  position: sticky;
+  top: 78px;
+}
+.def-card .def-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem;
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.6;
+  color: var(--dark);
+  margin-bottom: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+.def-card .def-body {
+  font-size: 0.86rem;
+  font-weight: 300;
+  line-height: 1.75;
+  color: var(--warm);
+  margin-bottom: 24px;
+}
+.def-pillars { display: flex; flex-direction: column; gap: 14px; }
+.def-pillar { display: flex; gap: 12px; align-items: flex-start; }
+.def-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--terra); margin-top: 7px; flex-shrink: 0; }
+.def-pillar-text { font-size: 0.86rem; line-height: 1.55; color: var(--dark); font-weight: 300; }
+.def-pillar-text strong { font-weight: 600; }
+
+/* ── WHY GRID ── */
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 40px;
+}
+.why-card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 26px 22px;
+  background: white;
+  position: relative;
+  overflow: hidden;
+}
+.why-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2.5px;
+  background: var(--terra);
+}
+.why-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--border);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+.why-title { font-size: 0.9rem; font-weight: 600; color: var(--dark); margin-bottom: 8px; }
+.why-body { font-size: 0.84rem; font-weight: 300; line-height: 1.7; color: var(--warm); }
+
+/* ── EXERCISE BOX ── */
+.exercise {
+  border: 1.5px solid var(--terra);
+  border-radius: 18px;
+  padding: 34px 38px;
+  background: white;
+}
+.ex-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); margin-bottom: 10px; }
+.ex-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 400; color: var(--dark); margin-bottom: 22px; }
+.ex-prompts { display: flex; flex-direction: column; gap: 14px; }
+.ex-prompt { display: flex; gap: 12px; align-items: flex-start; }
+.ex-arrow { color: var(--terra); font-weight: 700; font-size: 0.9rem; margin-top: 1px; flex-shrink: 0; }
+.ex-text { font-size: 0.9rem; line-height: 1.65; color: var(--dark); font-weight: 300; }
+.ex-text strong { font-weight: 600; color: var(--dark); }
+
+/* ── IDENTITY GRID ── */
+.identity-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 32px; }
+.identity-card { background: white; border: 1px solid var(--border); border-radius: 16px; padding: 26px; }
+.identity-icon { font-size: 1.6rem; margin-bottom: 10px; display: block; }
+.identity-title { font-size: 0.93rem; font-weight: 600; color: var(--dark); margin-bottom: 8px; }
+.identity-body { font-size: 0.84rem; font-weight: 300; line-height: 1.7; color: var(--warm); margin-bottom: 12px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { background: var(--offwhite); border-radius: 20px; padding: 4px 12px; font-size: 0.7rem; font-weight: 500; color: var(--clay); border: 1px solid var(--border); }
+
+/* ── CONSISTENCY RULES (light) ── */
+.rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.rule-item { display: flex; gap: 12px; align-items: flex-start; padding: 18px; background: white; border: 1px solid var(--border); border-radius: 12px; }
+.rule-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--terra); margin-top: 5px; flex-shrink: 0; }
+.rule-text { font-size: 0.86rem; font-weight: 300; line-height: 1.6; color: var(--dark); }
+.rule-text strong { font-weight: 600; }
+
+/* ── AUDIENCE ── */
+.audience-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 36px; align-items: start; }
+.audience-card {
+  background: var(--cream);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 30px 24px;
+  position: sticky;
+  top: 78px;
+}
+.audience-card-label { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terra); margin-bottom: 16px; }
+.audience-name { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 400; font-style: italic; color: var(--dark); margin-bottom: 6px; line-height: 1.35; }
+.audience-tagline { font-size: 0.83rem; font-weight: 300; color: var(--warm); margin-bottom: 20px; line-height: 1.55; }
+.audience-divider { height: 1px; background: var(--border); margin-bottom: 20px; }
+.audience-traits { display: flex; flex-direction: column; gap: 10px; }
+.audience-trait { display: flex; gap: 10px; font-size: 0.83rem; font-weight: 300; color: var(--warm); line-height: 1.5; }
+.audience-trait::before { content: '·'; color: var(--terra); font-weight: 700; flex-shrink: 0; }
+
+.q-list { display: flex; flex-direction: column; gap: 12px; }
+.q-card { background: white; border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; }
+.q-tag { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--terra); margin-bottom: 6px; }
+.q-question { font-family: 'Playfair Display', serif; font-size: 0.98rem; font-weight: 400; font-style: italic; color: var(--dark); margin-bottom: 6px; }
+.q-why { font-size: 0.82rem; font-weight: 300; line-height: 1.6; color: var(--warm); }
+
+/* ── TONE TABLE ── */
+.tone-table { width: 100%; border-collapse: collapse; margin-bottom: 36px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
+.tone-table thead { background: var(--cream); }
+.tone-table th { padding: 14px 20px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--clay); text-align: left; border-bottom: 1.5px solid var(--terra); }
+.tone-table td { padding: 16px 20px; font-size: 0.87rem; font-weight: 300; line-height: 1.65; color: var(--dark); border-bottom: 1px solid var(--border); vertical-align: top; }
+.tone-table tr:last-child td { border-bottom: none; }
+.tone-table tr:nth-child(even) td { background: var(--cream); }
+.tone-yes { color: #2E7D32; font-weight: 500; }
+.tone-no  { color: #B0302A; font-weight: 500; }
+
+.voice-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.voice-card { background: white; border: 1.5px solid var(--border); border-radius: 14px; padding: 20px 16px; text-align: center; transition: all 0.2s; }
+.voice-card:hover { border-color: var(--terra); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(200,96,58,0.1); }
+.voice-emoji { font-size: 1.6rem; display: block; margin-bottom: 8px; }
+.voice-name { font-size: 0.83rem; font-weight: 600; color: var(--dark); margin-bottom: 5px; }
+.voice-desc { font-size: 0.74rem; font-weight: 300; line-height: 1.55; color: var(--warm); }
+
+/* ── ACTION STEPS ── */
+.actions-section { background: var(--cream); }
+.action-list { display: flex; flex-direction: column; gap: 14px; }
+.action-item { display: grid; grid-template-columns: 48px 1fr; gap: 16px; align-items: start; }
+.action-circle {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  background: var(--terra);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 700; color: white;
+  flex-shrink: 0;
+}
+.action-body { background: white; border: 1px solid var(--border); border-radius: 14px; padding: 18px 22px; }
+.action-tag { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--terra); margin-bottom: 5px; }
+.action-title { font-size: 0.95rem; font-weight: 600; color: var(--dark); margin-bottom: 5px; }
+.action-desc { font-size: 0.86rem; font-weight: 300; line-height: 1.65; color: var(--warm); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--cream);
+  border-top: 1px solid var(--border);
+  padding: 40px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer-logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--terra); }
+.footer-sub { font-size: 0.75rem; font-weight: 300; color: var(--warm); letter-spacing: 0.06em; }
+
+/* ── ANIMATIONS ── */
+.fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.fade-in.visible { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 860px) {
+  .hero { padding: 100px 28px 60px; }
+  .section-inner { padding: 60px 24px; }
+  .two-col, .why-grid, .identity-grid, .audience-layout, .voice-grid, .rules-grid { grid-template-columns: 1fr; }
+  .voice-grid { grid-template-columns: 1fr 1fr; }
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hero-toc { grid-template-columns: 1fr; }
+  .audience-card { position: static; }
+  .def-card { position: static; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Serena Creando</div>
+  <ul class="nav-links">
+    <li><a href="#branding">Branding</a></li>
+    <li><a href="#why">Your Why</a></li>
+    <li><a href="#visual">Visual Identity</a></li>
+    <li><a href="#audience">Audience</a></li>
+    <li><a href="#voice">Voice</a></li>
+    <li><a href="#action">Action Plan</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Serena Pro Method · VIP Bonus</div>
+    <h1 class="hero-title">Your Brand as a<br><em>Ceramics Artist</em></h1>
+    <p class="hero-desc">Before Instagram. Before a shop. Before any of it — your brand begins with who you are and what only you can create. This guide is that foundation.</p>
+    <div class="hero-toc">
+      <div class="hero-toc-item"><span class="toc-num">1</span>What personal branding means</div>
+      <div class="hero-toc-item"><span class="toc-num">2</span>Finding your why as an artist</div>
+      <div class="hero-toc-item"><span class="toc-num">3</span>Defining your visual identity</div>
+      <div class="hero-toc-item"><span class="toc-num">4</span>Knowing your audience deeply</div>
+      <div class="hero-toc-item"><span class="toc-num">5</span>Developing your tone of voice</div>
+      <div class="hero-toc-item"><span class="toc-num">6</span>Your 6-day action plan</div>
+    </div>
+  </div>
+</div>
+
+<!-- 1. WHAT IS BRANDING -->
+<section id="branding">
+  <div class="section-inner">
+    <div class="chapter-label fade-in">
+      <div class="chapter-num">1</div>
+      <span class="chapter-tag">What Personal Branding Actually Means</span>
+    </div>
+    <div class="divider"></div>
+    <h2 class="section-title fade-in">It is not a logo.<br>It is not a <em>color palette.</em></h2>
+    <p class="section-intro fade-in">Before we build anything, we need to clear up the biggest misconception that stops artists from ever starting — the idea that branding is something you design, not something you already are.</p>
+
+    <div class="two-col">
+      <div>
+        <p style="font-size:0.7rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--clay);margin-bottom:14px" class="fade-in">What branding is NOT</p>
+        <div class="myth-list">
+          <div class="myth-row fade-in">
+            <div class="myth-icon no">✗</div>
+            <div class="myth-text"><strong>A professional logo you need to pay for</strong>Your logo is one small expression of your brand. Without the substance underneath it, it means nothing.</div>
+          </div>
+          <div class="myth-row fade-in">
+            <div class="myth-icon no">✗</div>
+            <div class="myth-text"><strong>Something only "big" artists need</strong>You need a brand from the very first piece you share. The only question is whether it happens by design or by accident.</div>
+          </div>
+          <div class="myth-row fade-in">
+            <div class="myth-icon no">✗</div>
+            <div class="myth-text"><strong>Fake or performative</strong>Real branding is not a mask. It is the most authentic version of your creative self, made visible and consistent.</div>
+          </div>
+          <div class="myth-row fade-in">
+            <div class="myth-icon no">✗</div>
+            <div class="myth-text"><strong>Something you figure out first, then create</strong>Your brand reveals itself through your practice. You do not wait to feel ready — you start and it emerges.</div>
+          </div>
+          <div class="myth-row fade-in">
+            <div class="myth-icon yes">✓</div>
+            <div class="myth-text"><strong>What it actually is: the feeling people have about you</strong>Your brand is the gut reaction someone gets when they see your name, your work, your feed. It is built quietly, every time you show up consistently.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-in">
+        <div class="def-card">
+          <div class="card-label">The Real Definition</div>
+          <p class="def-quote">"Your personal brand is the intersection of what you make, how you make it, and why it matters — made visible and consistent for the people it is meant to reach."</p>
+          <p class="def-body">For a ceramics artist, this means that every piece you post, every caption you write, every color in your feed is either building or diluting a clear impression. Most artists dilute without knowing it — because they have never sat down to define it.</p>
+          <div class="def-pillars">
+            <div class="def-pillar"><div class="def-dot"></div><p class="def-pillar-text"><strong>Identity</strong> — Who you are as an artist: your values, your story, your way of seeing</p></div>
+            <div class="def-pillar"><div class="def-dot"></div><p class="def-pillar-text"><strong>Expression</strong> — How your identity shows up visually and verbally in your work and content</p></div>
+            <div class="def-pillar"><div class="def-dot"></div><p class="def-pillar-text"><strong>Connection</strong> — The relationship between your identity, your work, and the specific people it resonates with</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. YOUR WHY -->
+<section id="why">
+  <div class="section-inner">
+    <div class="chapter-label fade-in">
+      <div class="chapter-num">2</div>
+      <span class="chapter-tag">Finding Your Why</span>
+    </div>
+    <div class="divider"></div>
+    <h2 class="section-title fade-in">People do not buy your pieces.<br>They buy your <em>reason</em> for making them.</h2>
+    <p class="section-intro fade-in">Your "why" is not a marketing exercise. It is the honest answer to: what moves you to keep making things, even when it is hard? That answer is the beating heart of your brand.</p>
+
+    <div class="why-grid fade-in">
+      <div class="why-card">
+        <div class="why-num">01</div>
+        <div class="why-title">Why it matters more than your technique</div>
+        <div class="why-body">There are thousands of ceramics artists who are technically brilliant. Your "why" is the only thing about you that cannot be replicated or taught. It is the one advantage that is uniquely, permanently yours.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">02</div>
+        <div class="why-title">How it shows up in your content</div>
+        <div class="why-body">When you know why you make, your captions write themselves. You stop asking "what should I post?" and start sharing from the place that actually moves people — because it moved you first.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">03</div>
+        <div class="why-title">How it justifies your price</div>
+        <div class="why-body">A piece with story and intention behind it is worth more than a technically identical piece without one. Your "why" is part of what someone pays for when they buy your work.</div>
+      </div>
+    </div>
+
+    <div class="exercise fade-in">
+      <div class="ex-label">Exercise — Finding Your Why</div>
+      <p class="ex-title">Answer these five prompts honestly. Do not edit yourself.</p>
+      <div class="ex-prompts">
+        <div class="ex-prompt"><span class="ex-arrow">→</span><p class="ex-text"><strong>I started making ceramics because...</strong> The real reason. Not the polished version.</p></div>
+        <div class="ex-prompt"><span class="ex-arrow">→</span><p class="ex-text"><strong>When I am working with clay, I feel...</strong> Be specific. Not just "happy." What kind of happy?</p></div>
+        <div class="ex-prompt"><span class="ex-arrow">→</span><p class="ex-text"><strong>The piece I am most proud of making is...</strong> And why that one in particular.</p></div>
+        <div class="ex-prompt"><span class="ex-arrow">→</span><p class="ex-text"><strong>If no one ever saw my work, would I still make it?</strong> And what does your answer tell you?</p></div>
+        <div class="ex-prompt"><span class="ex-arrow">→</span><p class="ex-text"><strong>I want my pieces to make people feel...</strong> This is the gift you are offering the world.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. VISUAL IDENTITY -->
+<section id="visual">
+  <div class="section-inner">
+    <div class="chapter-label fade-in">
+      <div class="chapter-num">3</div>
+      <span class="chapter-tag">Your Visual Identity</span>
+    </div>
+    <div class="divider"></div>
+    <h2 class="section-title fade-in">Recognition is built through<br><em>repetition</em>, not perfection.</h2>
+    <p class="section-intro fade-in">Visual identity is the system that makes you instantly recognizable — even before someone reads your name. It is not about having the most beautiful feed. It is about having a consistent one.</p>
+
+    <div class="identity-grid fade-in">
+      <div class="identity-card">
+        <span class="identity-icon">🎨</span>
+        <div class="identity-title">Color Palette</div>
+        <div class="identity-body">Choose 3 to 5 colors that feel true to your aesthetic world and stay with them. Not because the algorithm rewards it — because it trains people to recognize you at a glance.</div>
+        <div class="tags"><span class="tag">Earthy tones</span><span class="tag">Terracotta family</span><span class="tag">Neutrals + 1 accent</span><span class="tag">Monochrome depth</span></div>
+      </div>
+      <div class="identity-card">
+        <span class="identity-icon">📸</span>
+        <div class="identity-title">Photography Style</div>
+        <div class="identity-body">The way you light and frame your pieces is part of your signature. Natural light or studio? Flat lay or hands holding? Props or pure white? Decide and be consistent.</div>
+        <div class="tags"><span class="tag">Natural side light</span><span class="tag">Textured backgrounds</span><span class="tag">Close-up textures</span><span class="tag">Clean minimal</span></div>
+      </div>
+      <div class="identity-card">
+        <span class="identity-icon">✍️</span>
+        <div class="identity-title">Typography & Text</div>
+        <div class="identity-body">If you create text posts or Stories, the font you use becomes part of your visual brand. Serif fonts feel more artisanal and editorial. Sans-serifs feel more modern and clean.</div>
+        <div class="tags"><span class="tag">Serif — artisan feel</span><span class="tag">Script — handcrafted</span><span class="tag">Sans — contemporary</span></div>
+      </div>
+      <div class="identity-card">
+        <span class="identity-icon">🖼</span>
+        <div class="identity-title">Composition Signature</div>
+        <div class="identity-body">Some artists always shoot from above. Others always show hands in the frame. Some always include context — a linen cloth, a plant. Your composition habits become your signature.</div>
+        <div class="tags"><span class="tag">Overhead / flat lay</span><span class="tag">Hands always in frame</span><span class="tag">Negative space</span><span class="tag">Context-rich scenes</span></div>
+      </div>
+    </div>
+
+    <p style="font-size:0.7rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--clay);margin-bottom:14px" class="fade-in">The rule of visual consistency</p>
+    <div class="rules-grid fade-in">
+      <div class="rule-item"><div class="rule-dot"></div><p class="rule-text"><strong>Before posting</strong>, ask: does this feel like it belongs in my world? Not "is it beautiful?" — "is it mine?"</p></div>
+      <div class="rule-item"><div class="rule-dot"></div><p class="rule-text"><strong>Edit all photos</strong> with the same 1–2 presets. Consistency in editing is faster and more impactful than perfect composition.</p></div>
+      <div class="rule-item"><div class="rule-dot"></div><p class="rule-text"><strong>Break your rules intentionally.</strong> A purposeful break creates emphasis. An accidental one creates confusion.</p></div>
+      <div class="rule-item"><div class="rule-dot"></div><p class="rule-text"><strong>Steal from yourself.</strong> When something performs well visually, analyze why and repeat the elements — not the exact post.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. AUDIENCE -->
+<section id="audience">
+  <div class="section-inner">
+    <div class="chapter-label fade-in">
+      <div class="chapter-num">4</div>
+      <span class="chapter-tag">Knowing Your Audience</span>
+    </div>
+    <div class="divider"></div>
+    <h2 class="section-title fade-in">The more specific you are,<br>the more <em>people recognize themselves.</em></h2>
+    <p class="section-intro fade-in">You are not making content for everyone. The artist who tries to speak to everyone speaks to no one. Specificity is not limiting — it is the thing that makes people say "this is exactly for me."</p>
+
+    <div class="audience-layout">
+      <div class="audience-card fade-in">
+        <div class="audience-card-label">Your Ideal Person</div>
+        <div class="audience-name">She has always known she is creative.</div>
+        <div class="audience-tagline">She just never gave herself permission to make it serious.</div>
+        <div class="audience-divider"></div>
+        <div class="audience-traits">
+          <div class="audience-trait">She saves beautiful things she will "make someday"</div>
+          <div class="audience-trait">She admires handmade work and wonders if she could do it</div>
+          <div class="audience-trait">She has started things before and not finished them</div>
+          <div class="audience-trait">She is not afraid of hard work — she is afraid it will not be good enough</div>
+          <div class="audience-trait">She does not need permission. She needs a structure she can trust.</div>
+        </div>
+      </div>
+
+      <div class="q-list fade-in">
+        <p style="font-size:0.7rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--clay);margin-bottom:6px">5 questions to define your specific audience</p>
+        <div class="q-card">
+          <div class="q-tag">Question 1</div>
+          <p class="q-question">What does she search for on a Saturday afternoon when she has two hours free?</p>
+          <p class="q-why">This tells you what content she actually wants — not what you think she needs.</p>
+        </div>
+        <div class="q-card">
+          <div class="q-tag">Question 2</div>
+          <p class="q-question">What has she already tried, and why did it not work?</p>
+          <p class="q-why">Her past frustration is your opportunity to be different. This is where your positioning lives.</p>
+        </div>
+        <div class="q-card">
+          <div class="q-tag">Question 3</div>
+          <p class="q-question">When she buys a handmade piece, what story is she telling herself?</p>
+          <p class="q-why">People do not buy objects. They buy what owning that object says about who they are.</p>
+        </div>
+        <div class="q-card">
+          <div class="q-tag">Question 4</div>
+          <p class="q-question">What would she say to her friend the day after buying one of your pieces?</p>
+          <p class="q-why">That conversation is what your brand needs to make possible. It is your real marketing.</p>
+        </div>
+        <div class="q-card">
+          <div class="q-tag">Question 5</div>
+          <p class="q-question">What does she believe about herself that is not quite true yet?</p>
+          <p class="q-why">Your content can gently challenge that belief. That is where real transformation — and loyalty — comes from.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. TONE OF VOICE -->
+<section id="voice">
+  <div class="section-inner">
+    <div class="chapter-label fade-in">
+      <div class="chapter-num">5</div>
+      <span class="chapter-tag">Your Tone of Voice</span>
+    </div>
+    <div class="divider"></div>
+    <h2 class="section-title fade-in">How you say it is as important<br>as <em>what you say.</em></h2>
+    <p class="section-intro fade-in">Tone of voice is the personality behind your words. It is what makes someone feel like they know you from reading a caption.</p>
+
+    <table class="tone-table fade-in">
+      <thead>
+        <tr>
+          <th>Instead of this...</th>
+          <th>Say this</th>
+          <th>Why it works</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="tone-no">"New piece available in my shop!"</span></td>
+          <td><span class="tone-yes">"This one took me three tries to get the wall thickness right. Worth every failed attempt."</span></td>
+          <td>You share the struggle, which creates connection and justifies the price.</td>
+        </tr>
+        <tr>
+          <td><span class="tone-no">"I hope you like it :)"</span></td>
+          <td><span class="tone-yes">"I made this for anyone who needs something beautiful and purposeless on their desk."</span></td>
+          <td>Specific intention speaks to a specific person instead of seeking generic approval.</td>
+        </tr>
+        <tr>
+          <td><span class="tone-no">"Thank you so much for all your support!"</span></td>
+          <td><span class="tone-yes">"Every time one of these finds a home, I remember why I keep going."</span></td>
+          <td>Gratitude with meaning lands deeper than gratitude with exclamation marks.</td>
+        </tr>
+        <tr>
+          <td><span class="tone-no">"Handmade ceramic vase, perfect for flowers."</span></td>
+          <td><span class="tone-yes">"I think about morning light a lot when I am making. This piece was made with that in mind."</span></td>
+          <td>You give the buyer something to feel, not just something to look at.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p style="font-size:0.7rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--clay);margin-bottom:14px" class="fade-in">Which voice feels most like yours?</p>
+    <div class="voice-grid fade-in">
+      <div class="voice-card">
+        <span class="voice-emoji">🌿</span>
+        <div class="voice-name">The Poetic Maker</div>
+        <div class="voice-desc">Slow, reflective, lyrical. Captions feel like journal entries. You write about feeling more than technique.</div>
+      </div>
+      <div class="voice-card">
+        <span class="voice-emoji">🔥</span>
+        <div class="voice-name">The Direct Creator</div>
+        <div class="voice-desc">Short, honest, no fluff. You let the work speak. When you do write, it is razor-sharp and exactly enough.</div>
+      </div>
+      <div class="voice-card">
+        <span class="voice-emoji">📚</span>
+        <div class="voice-name">The Generous Teacher</div>
+        <div class="voice-desc">Educational, open-handed. You love sharing what you know. Followers learn something every time.</div>
+      </div>
+      <div class="voice-card">
+        <span class="voice-emoji">☀️</span>
+        <div class="voice-name">The Warm Friend</div>
+        <div class="voice-desc">Personal, conversational, real. You share your life alongside your work. People follow you as much as the ceramics.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. ACTION STEPS -->
+<section id="action" class="actions-section">
+  <div class="section-inner">
+    <div class="chapter-label fade-in">
+      <div class="chapter-num">6</div>
+      <span class="chapter-tag">Your Action Plan</span>
+    </div>
+    <div class="divider"></div>
+    <h2 class="section-title fade-in">Do not wait to feel <em>ready.</em></h2>
+    <p class="section-intro fade-in">Six concrete actions for the next 7 days. One per day. No more than 30 minutes each.</p>
+
+    <div class="action-list">
+      <div class="action-item fade-in">
+        <div class="action-circle">1</div>
+        <div class="action-body">
+          <div class="action-tag">Day 1 · Your Why</div>
+          <div class="action-title">Write your Why statement in one sentence</div>
+          <div class="action-desc">Complete this: "I make ceramics because _____, and it matters because _____." Write 10 versions. Keep the one that makes you feel slightly vulnerable — that is the real one.</div>
+        </div>
+      </div>
+      <div class="action-item fade-in">
+        <div class="action-circle">2</div>
+        <div class="action-body">
+          <div class="action-tag">Day 2 · Your Palette</div>
+          <div class="action-title">Choose 4 colors and commit to them</div>
+          <div class="action-desc">Open your camera roll. Look at the 20 photos you are most proud of. Notice what colors repeat. Those are your brand colors — they were already there. Save them as hex codes or swatches.</div>
+        </div>
+      </div>
+      <div class="action-item fade-in">
+        <div class="action-circle">3</div>
+        <div class="action-body">
+          <div class="action-tag">Day 3 · Your Audience</div>
+          <div class="action-title">Write a one-paragraph description of your ideal person</div>
+          <div class="action-desc">Give her a name. Describe her morning. What does she feel when she holds something beautiful and handmade? Write it all down. She is who you talk to from now on.</div>
+        </div>
+      </div>
+      <div class="action-item fade-in">
+        <div class="action-circle">4</div>
+        <div class="action-body">
+          <div class="action-tag">Day 4 · Your Voice</div>
+          <div class="action-title">Rewrite your Instagram bio in your real voice</div>
+          <div class="action-desc">Most bios are lists of facts. Yours should feel like the first line of a conversation. What do you want someone to feel 10 seconds after landing on your profile? Keep it under 3 lines.</div>
+        </div>
+      </div>
+      <div class="action-item fade-in">
+        <div class="action-circle">5</div>
+        <div class="action-body">
+          <div class="action-tag">Day 5 · Your Signature Shot</div>
+          <div class="action-title">Decide on one photography setup and master it</div>
+          <div class="action-desc">Pick one setup — the light source, the surface, the angle — and photograph your next 10 pieces identically. Consistency in photography is the single fastest way to make your feed feel intentional.</div>
+        </div>
+      </div>
+      <div class="action-item fade-in">
+        <div class="action-circle">6</div>
+        <div class="action-body">
+          <div class="action-tag">Day 6 & 7 · Your First Branded Post</div>
+          <div class="action-title">Post something that is unmistakably, vulnerably you</div>
+          <div class="action-desc">Not perfect. Not polished. True. Share a piece with the real story behind it. Use your new voice. Use your palette. This is your brand beginning to take form.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Serena Creando</div>
+  <div class="footer-sub">Serena Pro Method · VIP Bonus · serenacreando.com</div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 70);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
